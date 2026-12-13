@@ -2,7 +2,7 @@
 
 Five automotive control subsystems written in Verilog/SystemVerilog, meant to run on an FPGA, each with its own testbench.
 
-This was the final project of the NTI (National Telecommunication Institute) course *Digital Design Using FPGA*, October 2026. The project report is in [`docs/ecu-nti-project-report.pdf`](docs/ecu-nti-project-report.pdf).
+This was the final project of the NTI (National Telecommunication Institute) course *Digital Design Using FPGA*, October 2026. The project report is in [`docs/ecu-nti-project-report.pdf`](docs/ecu-nti-project-report.pdf) and [team presentation](docs/ecu-nti-presentation.pptx).
 
 The idea behind the project: instead of one CPU running every vehicle function in turn, give each function its own circuit. All five blocks below are independent synchronous RTL modules that share a clock and reset, so in hardware they run at the same time.
 
