@@ -1,0 +1,4 @@
+# simulation build outputs
+sim_*
+*.vcd
+*.out
