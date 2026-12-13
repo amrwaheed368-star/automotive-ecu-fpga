@@ -153,6 +153,7 @@ The five subsystems are plain synthesizable RTL with one clock and asynchronous 
 2. **Nothing has been synthesized.** The RTL is plain synthesizable Verilog, but it has never been through synthesis: there is no board project, no timing report and no measured resource use. Everything in this repository is simulation only.
 3. **No constraints file and no board project.** The RTL is synthesizable, but this repository cannot produce a bitstream without an XDC for the target board.
 4. **The smoothing timers are shortened for simulation.** The spoiler moves one angle step every 41 clocks and the drive mode ramps one duty step every 51 clocks; the RTL comments note that real hardware would need values in the tens of thousands. The testbenches check the current constants, so they need updating if those are retuned.
+5. **The RPM limiter precedence bug is fixed:** the hard fuel cut at 10000 rpm now takes precedence over launch control, so holding the brake at full throttle can no longer disable engine protection, and `tb_Smart_RPM_Limiter.v` checks both sides of that boundary.
 
 ## Demo video
 

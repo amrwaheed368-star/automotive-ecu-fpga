@@ -23,8 +23,17 @@ module Smart_RPM_Limiter (
         end 
         else begin
             
+            // Hard Cut Danger zone (Cut Fuel)
+            // Checked first on purpose: engine protection must win over launch
+            // control, otherwise holding the brake at full throttle would keep
+            // the fuel cut off right at the hard limit.
+            if (engine_rpm >= RPM_HARD_MAX) begin
+                fuel_cut <= 1'b1;
+                spark_retard <= 1'b0;
+            end
+            
             // Launch Control (Drag Mode) 
-            if (vehicle_speed == 9'd0 && brake_pedal == 1'b1 && throttle_in == 2'b11) begin
+            else if (vehicle_speed == 9'd0 && brake_pedal == 1'b1 && throttle_in == 2'b11) begin
                 
                 if (engine_rpm >= RPM_LAUNCH) begin 
                     spark_retard <= 1'b1; // Soft Cut to hold RPM to 4000rpm  
@@ -39,12 +48,7 @@ module Smart_RPM_Limiter (
             // Normal Driving & Engine Protection 
             else begin
                 
-                if (engine_rpm >= RPM_HARD_MAX) begin
-                    // Hard Cut Danger zone (Cut Fuel)
-                    fuel_cut <= 1'b1;
-                    spark_retard <= 1'b0;
-                end 
-                else if (engine_rpm >= RPM_SOFT_MAX) begin
+                if (engine_rpm >= RPM_SOFT_MAX) begin
                     // Soft Cut Redline warning (Retard Spark)
                     fuel_cut <= 1'b0;
                     spark_retard <= 1'b1;

@@ -13,6 +13,7 @@ module drive_Mode_Controller (
     reg [15:0] smooth_timer;
 
     //  drive Modes
+    //  Ratios below are relative to the Normal mapping (throttle 1/2/3 -> 64/128/255).
     always @(*) begin
         case (drive_mode)
             2'b01: begin // Normal  1:1 Ratio
@@ -36,18 +37,18 @@ module drive_Mode_Controller (
             2'b10: begin // Sport 
                 case (throttle_in)
                     2'b00: target_duty = 8'd0;
-                    2'b01: target_duty = 8'd128;   // 2:1 Ratio 
-                    2'b10: target_duty = 8'd192;   // 4:3 Ratio
-                    2'b11: target_duty = 8'd255;   // 1:1 Ratio
+                    2'b01: target_duty = 8'd128;   // 2x normal (64)
+                    2'b10: target_duty = 8'd192;   // 1.5x normal (128), 3/4 of full scale
+                    2'b11: target_duty = 8'd255;   // 1x normal (255)
                 endcase
             end
             
             2'b11: begin // Track
                 case (throttle_in)
                     2'b00: target_duty = 8'd0;
-                    2'b01: target_duty = 8'd192;   // 3:1 Ratio
-                    2'b10: target_duty = 8'd255;   // 2:1 Ratio
-                    2'b11: target_duty = 8'd255;   // 1:1 Ratio
+                    2'b01: target_duty = 8'd192;   // 3x normal (64)
+                    2'b10: target_duty = 8'd255;   // 2x normal (128) would be 256, clamped to the 255 full scale
+                    2'b11: target_duty = 8'd255;   // 1x normal (255)
                 endcase
             end
             

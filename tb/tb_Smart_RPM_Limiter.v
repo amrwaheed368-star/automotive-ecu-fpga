@@ -2,8 +2,9 @@
 //
 // Self-checking testbench for Smart_RPM_Limiter.
 //
-// The RTL has two branches:
-//   launch control (speed 0, brake down, full throttle): rpm >= 4 retards spark
+// Engine protection takes precedence over launch control:
+//   rpm >= 10 (hard limit): fuel cut, whatever the launch state is
+//   launch control (speed 0, brake down, full throttle) below 10: rpm >= 4 retards spark
 //   anything else: rpm >= 9 retards spark, rpm >= 10 cuts fuel
 // Every case drives one input combination, waits one clock, and compares both
 // outputs. The run ends with a PASS/FAIL summary and writes sim_rpm_limiter.vcd.
@@ -107,8 +108,8 @@ module tb_Smart_RPM_Limiter;
         case_check("above the launch threshold", 4'd8, 9'd0, 1'b1, 2'b11, 1, 0);
         case_check("just below the soft limit",  4'd8, 9'd0, 1'b1, 2'b11, 1, 0);
         case_check("at the soft limit",          4'd9, 9'd0, 1'b1, 2'b11, 1, 0);
-        case_check("at the hard limit, launch still holds the revs", 4'd10, 9'd0, 1'b1, 2'b11, 1, 0);
-        case_check("far past the hard limit, launch still holds the revs", 4'd15, 9'd0, 1'b1, 2'b11, 1, 0);
+        case_check("at the hard limit: fuel cut wins over launch control", 4'd10, 9'd0, 1'b1, 2'b11, 0, 1);
+        case_check("far past the hard limit: fuel cut still wins", 4'd15, 9'd0, 1'b1, 2'b11, 0, 1);
 
         $display("-- launch control only applies with all three conditions");
         case_check("brake released, 10000 rpm: fuel cut",   4'd10, 9'd0, 1'b0, 2'b11, 0, 1);
